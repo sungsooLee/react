@@ -1,0 +1,66 @@
+/* Masonry 컨테이너 */
+.masonry-container {
+  width: 100%;
+  column-gap: 16px;
+  /* 컨테이너 전체의 레이아웃 변화도 부드럽게 처리 */
+  transition: column-count 0.3s ease;
+}
+
+/* 아이템 개별 스타일 */
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  display: inline-block;
+  width: 100%;
+  
+  /* 핵심: 순서나 크기가 바뀔 때 부드럽게 움직이는 모션 추가 */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 디자인 요소 */
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+
+  /* 배경색 클래스들 */
+  &.bg-red { background-color: #fecaca; }
+  &.bg-blue { background-color: #bfdbfe; }
+  &.bg-green { background-color: #bbf7d0; }
+  &.bg-yellow { background-color: #fef08a; }
+  &.bg-purple { background-color: #e9d5ff; }
+  &.bg-pink { background-color: #fbcfe8; }
+}
+
+/* 상단 컨트롤 영역 스타일 */
+.controls {
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+
+  button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    color: white;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    &:nth-child(1) {
+      background-color: #1e293b;
+    }
+
+    &:nth-child(2) {
+      background-color: #4f46e5;
+    }
+  }
+}
